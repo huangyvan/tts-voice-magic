@@ -1050,10 +1050,9 @@ async function handleRequest(request) {
             }
             const base64 = btoa(binary);
 
-            // 包装成 Legado 期望的 JSON 格式
             const result = {
                 code: 200,
-                data: `data:audio/mpeg;base64,${base64}`
+                audio: base64   // 字段名改为 audio，且不带前缀
             };
 
             return new Response(JSON.stringify(result), {
