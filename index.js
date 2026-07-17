@@ -976,6 +976,9 @@ async function handleRequest(request) {
                 style = "general"
             } = requestBody;
 
+            console.log(`[DEBUG] 收到 speed 参数: ${speed}, 类型: ${typeof speed}`);
+            console.log(`[DEBUG] 完整请求体:`, requestBody);
+            
             let rate = parseInt(String((parseFloat(speed) - 1.0) * 100));
             let numVolume = parseInt(String(parseFloat(volume) * 100));
             let numPitch = parseInt(pitch);
